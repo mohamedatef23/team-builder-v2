@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Team Builder</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+<div class="header-brand">
+  made by <span>mohamed atef ahmed</span>
+</div>
+<h1>⚽ Team Builder</h1>
+
+<!-- إضافة لاعب -->
+<div class="form">
+  <input id="name" placeholder="اسم اللاعب">
+
+  <select id="level">
+    <option value="A">A</option>
+    <option value="B">B</option>
+    <option value="C">C</option>
+    <option value="D">D</option>
+    <option value="E">E</option>
+  </select>
+
+  <button onclick="addPlayer()">إضافة</button>
+</div>
+
+<!-- قائمة اللاعبين -->
+<ul id="players"></ul>
+
+<!-- التحكم -->
+<div class="controls">
+  <input id="teamsCount" type="number" placeholder="عدد الفرق">
+
+  <button onclick="generateTeams()">كوّن الفرق</button>
+  <button onclick="shufflePlayers()">ترتيب عشوائي 🔀</button>
+</div>
+
+<!-- النتيجة -->
+<div id="result"></div>
+
+
+
+<script src="script.js"></script>
+
+<!-- Service Worker (مرة واحدة فقط) -->
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+
+</body>
+</html>
